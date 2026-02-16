@@ -2,6 +2,7 @@ import { useState } from "react";
 import Header from "./components/Header";
 import SideBar from "./components/SideBar";
 import Main from "./components/Main";
+import { SideBarToggle } from "./components/Contex";
 import "./App.css";
 
 function App() {
@@ -14,9 +15,11 @@ function App() {
     <article
       className={isSidebarOpen ? "dashboard" : "dashboard dashboard--collapsed"}
     >
-      <Header isSidebarOpen={isSidebarOpen} onToggleSidebar={toggleSidebar} />
-      <SideBar />
-      <Main />
+      <SideBarToggle.Provider value={{ isSidebarOpen, toggleSidebar }}>
+        <Header />
+        <SideBar />
+        <Main />
+      </SideBarToggle.Provider>
     </article>
   );
 }

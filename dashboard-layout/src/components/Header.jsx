@@ -1,4 +1,7 @@
-function Header({ isSidebarOpen, onToggleSidebar }) {
+import { UseContext } from "./Contex";
+
+function Header() {
+  const { isSidebarOpen, toggleSidebar } = UseContext();
   return (
     <header className="dashboard-header">
       <div className="header-content">
@@ -6,7 +9,7 @@ function Header({ isSidebarOpen, onToggleSidebar }) {
           <Button
             text={isSidebarOpen ? "✕" : "☰"}
             className="sidebar-toggle"
-            onClick={onToggleSidebar}
+            onClick={toggleSidebar}
           />
           <span className="header-title">Analytics Overview</span>
         </div>
